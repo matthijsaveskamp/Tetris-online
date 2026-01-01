@@ -18,8 +18,8 @@
 
 ### Wat doet de visitor tracker:
 
-🟢 **Online bezoekers**: Toont hoeveel mensen de laatste 5 minuten actief waren
-📊 **Totaal bezoekers**: Toont het totaal aantal unieke IP-adressen die de site hebben bezocht
+ **Online bezoekers**: Toont hoeveel mensen de laatste 5 minuten actief waren
+ **Totaal bezoekers**: Toont het totaal aantal unieke IP-adressen die de site hebben bezocht
 
 ### Technische details:
 - Gebruikt IP-adressen voor tracking (privacy-vriendelijk)
