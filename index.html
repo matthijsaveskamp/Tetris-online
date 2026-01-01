@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <title>Tetris 2025</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Site Name, Title, and Description to be displayed -->
+    <meta property="og:site_name" content="Tetris 2025">
+    <meta property="og:title" content="(c) Matthijs 2025 - Tetris">
+    <meta property="og:description" content="Leuke Tetris game gemaakt door Matthijs2025. Speel nu en verbeter je score!">
+    <meta property="og:image" content="tetris.png">
+
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>Matthijs2025</h1>
+            <div class="score-display">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="lines">Lijnen: <span id="lines">0</span></div>
+            </div>
+        </div>
+        
+        <button id="startBtn" class="start-button-top">Start Spel</button>
+        
+        <div class="game-area">
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="292" height="504"></canvas>
+                <div class="touch-zones">
+                    <div class="touch-zone left-zone">◀</div>
+                    <div class="touch-zone center-zone">↻</div>
+                    <div class="touch-zone right-zone">▶</div>
+                </div>
+            </div>
+            <div class="game-info">
+                <div class="next-piece">
+                    <h3>Volgend blokje:</h3>
+                    <canvas id="nextCanvas" width="120" height="80"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <h3>Besturing:</h3>
+                    <div class="desktop-controls">
+                        <p><strong>A</strong> - links</p>
+                        <p><strong>D</strong> - rechts</p>
+                        <p><strong>S</strong> - beneden</p>
+                        <p><strong>Spatiebalk</strong> - Draaien</p>
+                    </div>
+                    <div class="mobile-controls">
+                        <p><strong>📱 Touch & Swipe:</strong></p>
+                        <p>Tikken: links/rechts/draaien</p>
+                        <p>Swipe ← → voor beweging</p>
+                        <p>Swipe ↓ voor hard drop</p>
+                    </div>
+                </div>
+                
+                <div class="scoring">
+                    <h3>Score regels:</h3>
+                    <p>1 lijn = 100 punten</p>
+                    <p>2 lijnen = 300 punten</p>
+                    <p>3 lijnen = 500 punten</p>
+                    <p>4 lijnen = 700 punten</p>
+                </div>
+                
+                <button id="pauseBtn" class="pause-button" disabled>Pauze</button>
+                <button id="resetBtn" class="reset-button">Opnieuw</button>
+                <button id="audioBtn" class="audio-button">🔊 Geluid aan</button>
+                <button id="highscoreBtn" class="highscore-button">🏆 Highscores</button>
+            </div>
+        </div>
+        
+        <div class="visitor-stats-bottom">
+            <div class="visitor-counter">
+                <span class="online-dot"></span>
+                <span id="onlineCount">0</span> online • 
+                <span id="totalVisits">0</span> bezoekers
+            </div>
+        </div>
+    </div>
+    
+    <!-- Highscore Modal -->
+    <div id="highscoreModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Top 5 Highscores</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="highscoreList" class="highscore-list">
+                    <div class="loading">Laden...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game Over / Name Input Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="gameOverTitle">Game Over!</h2>
+            </div>
+            <div class="modal-body">
+                <div id="finalScoreDisplay" class="final-score">
+                    <p>Je finale score: <span id="finalScore">0</span></p>
+                    <p>Lijnen gecleared: <span id="finalLines">0</span></p>
+                </div>
+                <div id="nameInputSection" class="name-input-section" style="display: none;">
+                    <p class="highscore-message">🎉 Gefeliciteerd! Je hebt de top 5 gehaald!</p>
+                    <div class="name-input">
+                        <label for="playerName">Voer je naam in (max 8 tekens):</label>
+                        <input type="text" id="playerName" maxlength="8" placeholder="Speler">
+                        <button id="submitScore" class="submit-button">Opslaan</button>
+                    </div>
+                </div>
+                <div id="gameOverMessage" class="game-over-message"></div>
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="play-again-button">Nog een keer spelen</button>
+                    <button id="viewHighscoresBtn" class="view-highscores-button">Bekijk Highscores</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="tetris.js"></script>
+</body>
+</html>
